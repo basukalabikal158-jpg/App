@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Student profile and progress data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "progress": { "type": "object" },
+        "bookmarks": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Board curriculum subject",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "description": { "type": "string" },
+        "order": { "type": "integer" }
+      },
+      "required": ["name", "code"]
+    },
+    "Chapter": {
+      "title": "Chapter",
+      "description": "Subject chapter content",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "order": { "type": "integer" }
+      },
+      "required": ["title", "content"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Practice quiz for a chapter",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "questions": { "type": "array" }
+      },
+      "required": ["title", "questions"]
+    },
+    "ExamQuestion": {
+      "title": "SEE Past Question",
+      "description": "Past SEE examination questions",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "year": { "type": "integer" },
+        "isModelQuestion": { "type": "boolean" }
+      },
+      "required": ["question", "answer"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/subjects/{subjectId}": {
+      "schema": "Subject",
+      "description": "List of school subjects"
+    },
+    "/subjects/{subjectId}/chapters/{chapterId}": {
+      "schema": "Chapter",
+      "description": "Chapter notes and meta"
+    },
+    "/subjects/{subjectId}/chapters/{chapterId}/quizzes/{quizId}": {
+      "schema": "Quiz",
+      "description": "Chapter quizzes"
+    },
+    "/subjects/{subjectId}/past_questions/{questionId}": {
+      "schema": "ExamQuestion",
+      "description": "Past SEE and model questions"
+    }
+  }
+}
